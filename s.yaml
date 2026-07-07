@@ -1,0 +1,48 @@
+edition: 1.0.0
+name: zhihu-hotlist
+access: default
+
+vars:
+  region: cn-hangzhou
+  accessSecret: ${env(ZHIHU_ACCESS_SECRET)}
+
+services:
+  zhihu-hotlist:
+    component: devsapp/fc
+    actions:
+      pre-deploy:
+        - run: pnpm install && pnpm build
+          path: ./
+    props:
+      region: ${vars.region}
+      service:
+        name: zhihu-hotlist-service
+        description: 知乎热榜 Web 应用
+      function:
+        name: zhihu-hotlist-web
+        description: 知乎热榜全栈站点
+        runtime: custom
+        handler: dummy-handler
+        codeUri: ./
+        caPort: 9000
+        memorySize: 512
+        timeout: 30
+        instanceConcurrency: 100
+        environmentVariables:
+          ZHIHU_ACCESS_SECRET: ${vars.accessSecret}
+          PORT: "9000"
+      triggers:
+        - name: http
+          type: http
+          config:
+            authType: anonymous
+            methods:
+              - GET
+              - POST
+              - HEAD
+              - OPTIONS
+      customDomains:
+        - domainName: auto
+          protocol: HTTP
+          routeConfigs:
+            - path: /*

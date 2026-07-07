@@ -1,0 +1,20 @@
+# 源码与开发文件
+src
+public
+.vscode
+.idea
+.git
+.github
+*.log
+
+# 本地环境变量（敏感信息）
+.env.local
+.env
+
+# 构建与缓存
+.s
+dist-ssr
+.DS_Store
+
+# 锁文件（部署时会重新安装）
+# pnpm-lock.yaml
